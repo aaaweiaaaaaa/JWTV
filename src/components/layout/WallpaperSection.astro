@@ -1,4 +1,6 @@
 ---
+import InterviewPortraits from "./InterviewPortraits.astro";
+import jwMedia from "@/config/jwMedia.json";
 import ImageWrapper from "@/components/common/ImageWrapper.astro";
 import ScrollDownIndicator from "@/components/controls/ScrollDownIndicator.astro";
 import BackgroundPlayer from "@/components/features/BackgroundPlayer.astro";
@@ -29,7 +31,7 @@ const wallpaperPosition = state.isFullscreenMode
 {(state.isWallpaperSwitchable || state.isBannerMode || state.isFullscreenMode || state.isOverlayMode) && (
 <div id="wallpaper-wrapper" class="absolute z-10 w-full overflow-hidden" style="--overlay-opacity: ${backgroundWallpaper.overlay?.opacity ?? 0.8}; --overlay-z-index: ${backgroundWallpaper.overlay?.zIndex ?? -1}; --overlay-blur: ${backgroundWallpaper.overlay?.blur ?? 0}px;">
 <!-- 背景图片显示 -->
-    {state.hasMultipleImages ? (
+    {jwMedia.showPortraits ? <InterviewPortraits /> : state.hasMultipleImages ? (
     /* 轮播模式：渲染所有图片为 slide-item */
     <div class:list={["relative h-full w-full bg-(--page-bg)", `effect-${state.bannerCarouselEffect}`]} id="banner-images-container"
          style={`z-index: 5; --carousel-interval: ${state.bannerCarouselInterval}ms`}
@@ -188,7 +190,7 @@ const wallpaperPosition = state.isFullscreenMode
     )}
 
     <!-- 壁纸轮播脚本（基于 CSS transition） -->
-    {state.hasMultipleImages && (
+    {!jwMedia.showPortraits && state.hasMultipleImages && (
     <script is:inline data-swup-ignore-script>
         (function initBannerCarousel() {
             var container = document.getElementById('banner-images-container');
@@ -468,7 +470,7 @@ const wallpaperPosition = state.isFullscreenMode
     )}
 
     <!-- 单图模式：只实例化当前断点匹配的那一侧 -->
-    {!state.hasMultipleImages && (
+    {!jwMedia.showPortraits && !state.hasMultipleImages && (
     <script is:inline data-swup-ignore-script>
         (function initBannerSingle() {
             var container = document.getElementById('banner-images-container');

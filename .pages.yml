@@ -101,6 +101,10 @@ content:
         options:
           media: images
         required: true
+      - name: showPortraits
+        label: 显示真人访谈照片墙（关闭后使用下方自选横幅）
+        type: boolean
+        default: true
       - name: bannerDesktop
         label: 电脑横幅背景
         type: image

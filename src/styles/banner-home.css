@@ -3,7 +3,7 @@
 /* 群像留在视觉中心，标题移到画面下方，避免遮挡人物面部。 */
 #wallpaper-wrapper .banner-home-text-overlay {
     align-items: flex-end !important;
-    padding-bottom: clamp(2.8rem, 6vh, 5rem) !important;
+    padding-bottom: clamp(4.8rem, 10vh, 7rem) !important;
     background: linear-gradient(to top, rgb(4 13 25 / 0.65), transparent 40%);
 }
 

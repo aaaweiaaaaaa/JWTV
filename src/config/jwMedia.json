@@ -1,6 +1,7 @@
 {
   "avatar": "/assets/jw/avatar-starship.webp",
   "logo": "/assets/jw/avatar-starship.webp",
+  "showPortraits": true,
   "bannerDesktop": "/assets/jw/interview-ensemble-anime.webp",
   "bannerMobile": "/assets/jw/interview-ensemble-anime-mobile.webp",
   "profileName": "JW",
