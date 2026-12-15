@@ -466,3 +466,14 @@ if (document.readyState === 'loading') {
         </script>
     )
 }
+
+<style is:global>
+	#navbar .dropdown-container > a { white-space:nowrap; }
+	@media(min-width:1024px) and (max-width:1520px) {
+		#navbar .dropdown-container > a { padding-inline: .6rem; }
+	}
+	@media(min-width:1024px) and (max-width:1360px) {
+		#navbar .dropdown-container .navbar-icon { display:none; }
+		#navbar .dropdown-container > a { padding-inline: .45rem; font-size:.92rem; }
+	}
+</style>

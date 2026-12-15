@@ -14,6 +14,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => ({
         { name: "首页", url: "/", icon: "material-symbols:home" },
         { name: "采访节目", url: "/categories/", icon: "material-symbols:folder-open-rounded" },
         { name: "访谈笔记", url: "/notes/", icon: "material-symbols:article" },
+        { name: "链接提炼", url: "/digest/", icon: "material-symbols:format-list-bulleted" },
         { name: "标签", url: "/tags/", icon: "material-symbols:tag-rounded" },
         { name: "归档", url: "/archive/", icon: "material-symbols:archive" },
         { name: "留言", url: "/guestbook/", icon: "material-symbols:chat" },
