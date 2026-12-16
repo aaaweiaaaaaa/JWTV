@@ -5,7 +5,7 @@ export const announcementConfig: AnnouncementConfig = {
 	title: "听见 · 记录 · 思考",
 
 	// 公告内容
-	content: "打开链接提炼，带着自己的问题重读一场访谈。",
+	content: "打开AI 总结，带着自己的问题重读一场访谈。",
 
 	// 是否允许用户关闭公告
 	closable: true,

@@ -44,9 +44,9 @@ content:
         type: select
         required: true
         options:
-          values: [罗永浩的十字路口, 张小珺的商业访谈, whynotTV, 孙学]
+          values: [罗永浩的十字路口, 张小珺的商业访谈, whynotTV, 孙学, Lex Fridman Podcast]
       - name: sourceLink
-        label: B站原视频链接
+        label: 原视频链接
         type: string
       - name: series
         label: 被采访人物（必须与人物资料中的姓名相同）
@@ -209,7 +209,7 @@ content:
         label: 主持人姓名
         type: string
       - name: sourceLink
-        label: B站原视频链接
+        label: 原视频链接
         type: string
       - name: hostImage
         label: 主持人原节目截图（可选）
@@ -268,7 +268,7 @@ content:
         label: 主持人姓名
         type: string
       - name: sourceLink
-        label: B站原视频链接
+        label: 原视频链接
         type: string
       - name: hostImage
         label: 主持人原节目截图（可选）
@@ -327,7 +327,7 @@ content:
         label: 主持人姓名
         type: string
       - name: sourceLink
-        label: B站原视频链接
+        label: 原视频链接
         type: string
       - name: hostImage
         label: 主持人原节目截图（可选）
@@ -386,7 +386,66 @@ content:
         label: 主持人姓名
         type: string
       - name: sourceLink
-        label: B站原视频链接
+        label: 原视频链接
+        type: string
+      - name: hostImage
+        label: 主持人原节目截图（可选）
+        type: image
+        options:
+          media: images
+      - name: guestImage
+        label: 嘉宾原节目截图（与主持人截图同时设置）
+        type: image
+        options:
+          media: images
+      - name: order
+        label: 显示顺序
+        type: number
+        default: 0
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: true
+      - name: body
+        label: 人物经历与采访概述
+        type: rich-text
+        options:
+          format: markdown
+          media: images
+          switcher: true
+
+  - name: people-lex-fridman
+    label: 人物资料 · Lex Fridman Podcast
+    type: collection
+    path: src/content/people/lex-fridman
+    format: yaml-frontmatter
+    view:
+      primary: name
+    fields:
+      - name: name
+        label: 被采访人物姓名
+        type: string
+        required: true
+      - name: program
+        label: 所属采访节目
+        type: select
+        default: Lex Fridman Podcast
+        required: true
+        options:
+          values: [Lex Fridman Podcast]
+      - name: description
+        label: 人物卡片简介
+        type: text
+      - name: image
+        label: 原节目封面
+        type: image
+        options:
+          media: images
+      - name: host
+        label: 主持人姓名
+        type: string
+      - name: sourceLink
+        label: 原视频链接
         type: string
       - name: hostImage
         label: 主持人原节目截图（可选）

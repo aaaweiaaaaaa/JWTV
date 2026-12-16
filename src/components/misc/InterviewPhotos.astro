@@ -18,6 +18,6 @@ const paired = !!(hostImage && guestImage);
   </div> : <img src={image} alt={`${host}对话${guest}的原节目封面`} width="1200" height="675" loading="lazy" class="w-full h-auto" />}
   {!compact && <figcaption class="text-xs text-50 pt-3 leading-relaxed">
     {paired ? '原节目公开预览画面，左右来自不同时间点。' : '图片为原节目发布封面。'}
-    {sourceLink && <a class="text-(--primary) ml-1" href={sourceLink} target="_blank" rel="noopener noreferrer">前往 B 站原视频 ↗</a>}
+    {sourceLink && <a class="text-(--primary) ml-1" href={sourceLink} target="_blank" rel="noopener noreferrer">前往原视频 ↗</a>}
   </figcaption>}
 </figure>

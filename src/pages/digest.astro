@@ -16,7 +16,7 @@ const notes = (await getSortedPosts())
 		terms: getKnowledgePoints(body).map(point => point.title),
 	}));
 ---
-<MainGridLayout title="链接提炼" description="把文章或视频带进访谈工作台，提出问题，保存为文档。">
+<MainGridLayout title="AI 总结" description="把文章或视频带进访谈工作台，提出问题，保存为文档。">
 <jw-digest data-notes={JSON.stringify(notes)} data-pagefind-ignore="">
 	<nav class="mobile-tabs" aria-label="工作区">
 		<button data-tab="sources" aria-pressed="true">来源</button><button data-tab="chat">提问</button><button data-tab="studio">成果</button>
