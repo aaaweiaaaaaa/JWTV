@@ -1,0 +1,108 @@
+body:has(jw-digest) #main-grid {display:block!important;}
+body:has(jw-digest) #main-grid>:not(#content-column),body:has(jw-digest) :is(#category-bar-wrapper,#mobile-bottom-sidebar,footer,#banner-overlay-container,#header-waves,#wallpaper-gradient,#banner-dim-container,#floating-controls,.floating-controls-container){display:none!important}
+body:has(jw-digest) #content-column {max-width:none!important;width:100%!important}
+html[data-wallpaper-mode] body:not(.is-home):has(jw-digest) #content-panel {top:5.45rem!important; min-height:auto!important; padding-bottom:1.1rem; }
+body:has(jw-digest) #content-panel-inner {width:100%;max-width:110rem;}
+body:has(jw-digest) #top-row {height:4.5rem!important}
+html[data-wallpaper-mode] body:has(jw-digest) #wallpaper-wrapper { position:fixed!important; display:block!important; inset:0!important;height:100dvh!important;transform:none!important;filter:blur(16px);scale:1.16;opacity:.48;pointer-events:none;}
+body:has(jw-digest) #wallpaper-wrapper .portraits {top:0!important; padding-top:0}
+body:has(jw-digest) #wallpaper-wrapper svg {max-height:none!important}
+body:has(jw-digest) #main-grid {padding:0 clamp(.8rem,1.55vw,2rem)}
+body:has(jw-digest) #navbar-wrapper {translate:none!important;transform:none!important;}
+body:has(jw-digest) #content-wrapper {opacity:1!important;animation:none!important;transform:none!important;}
+body:has(jw-digest) #content-panel-inner>:not(#main-grid) {display:none}
+jw-digest{
+ --ink:#162d31;--sub:#566666;--line:#172f321e;--main:#0a6865;--soft:#e5eeea;--sheet:#fffefaf5;--tile:#f5f5f1;--btn:#126761;
+ display:grid;grid-template-columns:minmax(16rem,1fr) minmax(0,2fr) minmax(16rem,1fr);gap:clamp(.85rem,1.25vw,1.55rem);height:calc(100dvh - 6.6rem);min-height:33rem;color:var(--ink);line-height:1.62;
+}
+.dark jw-digest {--ink:#f5f3ec;--sub:#acbbb8;--line:#d9e4e41f;--main:#8ad5c7;--soft:#273b38;--sheet:#172122f5;--tile:#212d2e;--btn:#136c61}
+jw-digest .mobile-tabs,jw-digest [hidden]{display:none!important}
+jw-digest .pane{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--sheet);border:1px solid var(--line);border-radius:1.15rem;overflow:hidden;box-shadow:0 10px 40px #10262d10;}
+jw-digest :is(button,summary,select){cursor:pointer}
+jw-digest :is(input,textarea,button,select,summary):focus-visible {outline:2px solid var(--main);outline-offset:-2px}
+jw-digest button:not(.solid):hover,jw-digest summary:hover{color:var(--main);background-color:var(--soft)}
+jw-digest .solid {display:flex;justify-content:center;align-items:center;border-radius:.75rem;gap:.6rem;background:var(--btn);color:white;font-weight:600;padding:.65rem 1rem;}
+jw-digest .solid:enabled:hover{background:#09524b}
+jw-digest button:disabled {opacity:.5;cursor:default}
+jw-digest .pane>header,jw-digest .pane h2,jw-digest .line,jw-digest .list-heading,jw-digest summary,jw-digest .composer form>div,jw-digest .secondary,jw-digest .library button,jw-digest .formats button,jw-digest dialog form>div{display:flex;align-items:center;gap:.55rem}
+jw-digest .pane>header{flex-shrink:0;height:4rem;padding:0 1.3rem;border-bottom:1px solid var(--line);justify-content:space-between}
+jw-digest .pane>header h2,jw-digest dialog h2{font-weight:700;font-size:1.12rem}
+jw-digest header svg{color:var(--main);font-size:1.27rem}
+jw-digest header button,jw-digest .secondary button,jw-digest header>span{color:var(--sub);font-size:.84rem;padding:.3rem;border-radius:.4rem}
+jw-digest .scroll {padding:1.18rem;flex:auto;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain;}
+jw-digest :is(p,span,b,small,li){overflow-wrap:anywhere}
+jw-digest .hint,jw-digest small {color:var(--sub);font-size:.8rem;line-height:1.6;display:block}
+jw-digest .hint{margin-top:.75rem}
+jw-digest label,jw-digest summary,jw-digest .list-heading{font-size:.92rem;font-weight:600}
+jw-digest .line{margin-top:.45rem;}
+jw-digest :is(textarea,input,select){font:inherit;font-size:.93rem;color:var(--ink);min-width:0;background:var(--tile);border:1px solid var(--line);border-radius:.65rem;padding:.65rem;width:100%;resize:vertical;}
+jw-digest .line .solid {padding:0;width:2.85rem;height:2.85rem;flex-shrink:0;font-size:1.35rem}
+jw-digest details {margin-top:.65rem;}
+jw-digest summary{list-style:none;border-radius:.5rem;padding:.48rem .15rem;color:var(--main)}
+jw-digest summary::-webkit-details-marker {display:none}
+jw-digest summary:after {content:"＋";margin-left:auto}
+jw-digest details[open] summary:after{content:"−"}
+jw-digest input[type=file]{font-size:.8rem}
+jw-digest .neutral{background:var(--soft);color:var(--main);padding:.5rem .85rem;border-radius:.6rem;margin-top:.4rem;width:100%}
+jw-digest .list-heading,jw-digest .library{border-top:1px solid var(--line);padding-top:1rem;margin-top:1.2rem}
+jw-digest .list-heading span,jw-digest summary span{color:var(--sub);font-weight:400}
+jw-digest .library button,jw-digest .formats button,jw-digest [data-files] button {width:100%;padding:.65rem .45rem;border-radius:.74rem;text-align:left;font-size:.92rem}
+jw-digest .library button>svg,jw-digest .formats button>svg {margin-left:auto;color:var(--main)}
+jw-digest .library img {width:3.5rem;height:2.5rem;border-radius:.4rem;object-fit:cover}
+jw-digest .library b {font-weight:580}
+jw-digest [data-list]>div {padding:.65rem;display:grid;grid-template-columns:1rem 1fr 1.4rem;align-items:center;gap:.55rem;margin:.6rem 0;border-radius:.7rem;background:var(--soft);}
+jw-digest [data-list] input{accent-color:var(--main);height:1rem}
+jw-digest [data-list] a {font-size:.91rem;overflow-wrap:anywhere}
+jw-digest [data-list] a[href]:hover{text-decoration:underline}
+jw-digest .chat .scroll{padding:1.45rem clamp(1.3rem,2.5vw,3rem)}
+jw-digest .lead{isolation:isolate;position:relative;overflow:hidden;border-radius:.95rem;background:#101e23;color:#fff;}
+jw-digest .lead>div:last-child {padding:clamp(1rem,2.2vw,2rem); min-height:clamp(10rem,23vh,15rem);display:flex;flex-direction:column;justify-content:end;gap:.65rem}
+jw-digest .lead h2 {font-family:var(--book);font-size:clamp(1.6rem,2.2vw,2.5rem);line-height:1.32;font-weight:700;}
+jw-digest .lead small{color:#b5e1d9;font-weight:600;letter-spacing:.12em}
+jw-digest .portrait-strip {position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a1f22 0%,#0a1f22 48%,#0a1f221a 68%),linear-gradient(0deg,#0b1718b0,transparent),url(/assets/interviews/whynottv-chen-tianqi.jpg) 91% 30% / 136% auto;filter:saturate(.62)}
+jw-digest [data-guide]{line-height:1.9;margin:1.2rem 0;color:var(--sub)}
+jw-digest .prompts{display:flex;flex-direction:column;align-items:start;gap:.55rem}
+jw-digest .prompts button {color:var(--main);border:1px solid var(--line);padding:.55rem .85rem;border-radius:.7rem;font-size:.9rem;text-align:left}
+jw-digest .prompts button:after{content:" ↗"}
+jw-digest .composer {padding:.65rem clamp(1rem,1.7vw,1.75rem) 1rem;}
+jw-digest .composer form{background:var(--tile);border:1px solid var(--line);border-radius:1.3rem;padding:.5rem .85rem .75rem}
+jw-digest .composer form:focus-within{border-color:var(--main)}
+jw-digest .composer textarea{background:none;border:none;outline:none!important;font-size:1rem;resize:none;padding:.4rem}
+jw-digest select{width:auto;font-size:.84rem;border-radius:1rem;padding:.35rem .5rem;color:var(--main);font-weight:600}
+jw-digest [data-num]{margin-left:auto;font-size:.82rem;color:var(--sub)}
+jw-digest .composer .solid{width:2.5rem;height:2.5rem;border-radius:50%;font-size:1.4rem;padding:0}
+jw-digest .composer p{text-align:center;font-size:.78rem}
+jw-digest [role=status]:not(:empty):not(.hint){color:var(--main);margin:.5rem 0 0}
+jw-digest [data-messages] .question {padding:.8rem 1rem;border-radius:1rem 1rem .15rem 1rem;background:var(--soft);margin:1.2rem 0 1.2rem auto;width:fit-content;max-width:90%;white-space:pre-wrap}
+jw-digest [data-messages] .answer {white-space:pre-wrap;line-height:1.92;margin:.65rem 0 1rem}
+jw-digest [data-messages] article{border-bottom:1px solid var(--line);padding-bottom:.85rem}
+jw-digest [data-messages] article button{color:var(--main);font-size:.9rem}
+jw-digest .formats button{margin-bottom:.6rem;background:var(--tile);border:1px solid transparent;padding:.85rem;gap:.82rem;font-weight:600}
+jw-digest .formats button b{font:700 .69rem Arial;display:grid;place-items:center;border-radius:.55rem;color:#9c402e;background:#f5e2d8;width:2.55rem;height:2.8rem}
+jw-digest .formats button:nth-child(2) b{color:#2c5492;background:#dce8fb}
+jw-digest .formats button:nth-child(3) b{color:#235f57;background:#d9e9e4}
+jw-digest .formats button:nth-child(4) b{color:#5d5246;background:#e9e4db}
+jw-digest .formats button[aria-pressed=true]{border-color:var(--main);background:var(--soft)}
+jw-digest .formats button[aria-pressed=false] svg{opacity:0}
+jw-digest .export{width:100%;margin-top:1.15rem}
+jw-digest .secondary {justify-content:space-between}
+jw-digest .secondary button{color:var(--main);padding:.5rem}
+jw-digest [data-files] button {font-size:.875rem;line-height:1.5;display:block;overflow-wrap:anywhere}
+jw-digest [data-files] [aria-pressed=true]{background:var(--soft);color:var(--main)}
+jw-digest dialog {width:min(90vw,44rem);margin:auto;padding:1.5rem;border-radius:1.15rem;background:var(--sheet);color:var(--ink)}
+jw-digest dialog textarea {margin:1rem 0}
+jw-digest dialog form>div{justify-content:end;gap:1rem}
+jw-digest dialog::backdrop{background:#08162188}
+@media(max-width:990px){
+ jw-digest {display:flex;flex-direction:column;gap:.65rem;height:calc(100dvh - 6.4rem);min-height:26rem;}
+ jw-digest .pane{flex:1}
+ jw-digest .pane:not(.active){display:none}
+ jw-digest .mobile-tabs{display:flex!important;background:var(--sheet);padding:.3rem;border-radius:.8rem;}
+ jw-digest .mobile-tabs button {flex:1;border-radius:.6rem;padding:.5rem;color:var(--sub)}
+ jw-digest .mobile-tabs button[aria-pressed=true]{background:var(--soft);color:var(--main);font-weight:bold}
+ jw-digest :is(input,textarea){font-size:16px}
+ jw-digest .chat .scroll{padding:1rem}
+ jw-digest .composer{padding:.6rem .85rem}
+ jw-digest .pane>header{height:3.4rem;}
+}
+@media(max-height:750px){jw-digest .lead>div:last-child{min-height:8rem;padding:1rem} jw-digest .prompts{gap:.3rem} jw-digest .lead h2{font-size:1.45rem} jw-digest .chat .scroll{padding-top:1rem}}

@@ -5,7 +5,7 @@ export const announcementConfig: AnnouncementConfig = {
 	title: "听见 · 记录 · 思考",
 
 	// 公告内容
-	content: "从一场长谈开始，慢慢建立自己的知识地图。当前文章为格式示例，访谈信息待核实。",
+	content: "打开链接提炼，带着自己的问题重读一场访谈。",
 
 	// 是否允许用户关闭公告
 	closable: true,
@@ -14,9 +14,9 @@ export const announcementConfig: AnnouncementConfig = {
 		// 启用链接
 		enable: true,
 		// 链接文本
-		text: "了解更多",
+		text: "进入工作台",
 		// 链接 URL
-		url: "/about/",
+		url: "/digest/",
 		// 内部链接
 		external: false,
 	},

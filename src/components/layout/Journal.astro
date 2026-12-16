@@ -1,0 +1,79 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getPostUrlBySlug } from "@/utils/url-utils";
+import { interviewPrograms } from "@/config/jwPrograms";
+import { Icon } from "astro-icon/components";
+interface Props { page: { data: CollectionEntry<"posts">[]; currentPage: number; size: number } }
+const {page} = Astro.props;
+const stories: Record<string, string> = {
+	"luoyonghao-li-xiang":"从汽车之家到理想汽车，如何做产品选择？",
+	"luoyonghao-he-xiaopeng":"从互联网跨到造车，哪些经验失效了？",
+	"luoyonghao-ye-guofu":"一家实体店，怎样让人愿意多逛一会儿？",
+	"luoyonghao-zhu-jiangming":"零跑为什么坚持全域自研？",
+	"xiaojun-xie-saining":"理解世界，为什么要从视觉开始？",
+	"xiaojun-yang-zhilin":"从理解文字到执行任务，Kimi 如何走向智能体？",
+	"xiaojun-yao-shunyu":"在模型训练之外，工程团队做了什么？",
+	"whynottv-chen-tianqi":"从 XGBoost 到 TVM，开源项目如何长大？",
+	"whynottv-hu-yuanming":"从 Taichi 到 Meshy，怎样把研究变成产品？",
+};
+---
+<jw-journal>
+	<div class="section-head"><h2>访谈选读</h2><a href="/archive/">全部归档 ↗</a></div>
+	<nav class="filters" aria-label="筛选本页访谈">
+		<button data-filter="" aria-pressed="true">全部</button>
+		{interviewPrograms.filter(p=>page.data.some(e=>e.data.category===p.name)).map(p=><button data-filter={p.name} aria-pressed="false">{p.name}</button>)}
+		<button data-filter="saved" aria-pressed="false"><Icon name="material-symbols:bookmark-outline" /> 稍后读</button>
+	</nav>
+	<div class="editions">
+		{page.data.map(({id,data,body},i) => (
+			<article data-program={data.category} data-key={id}>
+				<a href={getPostUrlBySlug(id)} class="cover" aria-label={data.title}>
+					{data.image ? <img src={data.image} alt="" loading={i<2?"eager":"lazy"} width="640" height="360"/> : <span>{data.category}</span>}
+				</a>
+				<div class="byline"><a href={`/programs/${interviewPrograms.find(p=>p.name===data.category)?.slug || ""}/`}>{data.category}</a>
+					<span>约 {Math.max(1, Math.ceil((body?.length || 0)/430))} 分钟</span>
+					<button data-save aria-label={`稍后读 · ${data.series || data.title}`} aria-pressed="false"><Icon name="material-symbols:bookmark-outline" /><Icon name="material-symbols:bookmark" /></button>
+				</div>
+				<h3><a href={getPostUrlBySlug(id)}>{stories[id] && data.series && <span>{data.series}　</span>}{stories[id] || data.title}</a></h3>
+				<p>{data.description}</p>
+				<div class="story-foot"><time>{(data.updated||data.published).toISOString().slice(0,10).replaceAll("-",".")}</time><a data-no-swup href={`/digest/?post=${encodeURIComponent(id)}`}>提问与导出 ↗</a></div>
+			</article>
+		))}
+	</div>
+	<p hidden data-empty>本页还没有收藏。点击标题旁的书签，就能在这台设备上稍后阅读。</p>
+	<p role="status"></p>
+</jw-journal>
+<script>
+	if (!customElements.get("jw-journal")) customElements.define("jw-journal", class extends HTMLElement {
+		connectedCallback(){
+			if(this.dataset.ready) return;
+			this.dataset.ready="true";
+			const items = this.querySelectorAll<HTMLElement>("article");
+			const filters = this.querySelectorAll<HTMLButtonElement>("[data-filter]");
+			let active = "";
+			const saved = new Set<string>();
+			const key = "jw:read:";
+			try { items.forEach(item=>{if(localStorage.getItem(key+item.dataset.key)) saved.add(item.dataset.key!);}); } catch {}
+			const redraw = () => {
+				filters.forEach(f=>f.setAttribute("aria-pressed",String(f.dataset.filter===active)));
+				let count=0;
+				items.forEach(item=>{
+					const marked = saved.has(item.dataset.key!);
+					item.querySelector("[data-save]")!.setAttribute("aria-pressed",String(marked));
+					item.hidden = active==="saved" ? !marked : !!active && item.dataset.program!==active;
+					if (!item.hidden) count++;
+				});
+				this.querySelector<HTMLElement>("[data-empty]")!.hidden = count>0;
+			};
+			items.forEach(item=>item.querySelector("[data-save]")!.addEventListener("click",()=>{
+				const id = item.dataset.key!;
+				if(saved.has(id)) saved.delete(id); else saved.add(id);
+				try { if(saved.has(id)) localStorage.setItem(key+id,"1"); else localStorage.removeItem(key+id); }
+				catch {this.querySelector("[role=status]")!.textContent="浏览器限制存储，书签仅本页有效。";}
+				redraw();
+			}));
+			filters.forEach(f=>f.addEventListener("click",()=>{active=f.dataset.filter!;redraw();}));
+			redraw();
+		}
+	});
+</script>

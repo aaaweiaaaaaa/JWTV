@@ -1,0 +1,109 @@
+/* Journal edition. Keep the original navigation and theme controls. */
+html:root {
+	--page-bg:#f5f4f0; --card-bg:#fffefa; --radius-large:14px; --primary:#096b70; --btn-content:#13666c;
+	--btn-regular-bg:#e2efec; --btn-plain-bg-hover:#e0eeeb; --btn-regular-bg-hover:#d1e7e5;
+	--paper-ink:#1b292a; --quiet:#566563; --rule:#d7dcd6;
+	--book:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+}
+html.dark:root {
+	--page-bg:#10191b; --card-bg:#192325; --primary:#80d1c1; --btn-content:#a1ddd0;
+	--btn-regular-bg:#233937; --btn-regular-bg-hover:#32504c; --btn-plain-bg-hover:#29403f;
+	--paper-ink:#f4f0e7; --quiet:#a7b8b6; --rule:#334244;
+}
+#content-panel .card-base { border:1px solid var(--rule); box-shadow:none; }
+#content-panel .card-base h1, #content-panel .markdown-content h2, .section-head h2, .editions h3 { font-family:var(--book); font-weight:700; letter-spacing:-.02em; }
+#content-panel .card-base h1 { color:var(--paper-ink); }
+#content-panel .markdown-content { font-size:1.075rem; line-height:2; color:var(--paper-ink); }
+#content-panel .markdown-content :is(p,li){line-height:2}
+#content-panel .markdown-content h2 { border-top:1px solid var(--rule); padding-top:1.35em; margin-top:2em; font-size:1.65rem; }
+#navbar>div:first-of-type { border-radius:0 0 .95rem .95rem; border:1px solid color-mix(in srgb,var(--rule),transparent 50%); backdrop-filter:blur(22px); }
+#navbar .dropdown-container > a {font-size:.94rem; font-weight:550; padding-inline:clamp(.4rem, .73vw,.78rem); }
+#navbar .dropdown-container .navbar-icon { display:none }
+#navbar .dropdown-container a[href="/digest/"] { color:var(--btn-content); background:var(--btn-regular-bg) }
+
+#navbar img[data-logo-theme]{border-radius:7px;}
+#content-panel .read-studio { display:flex; justify-content:space-between; font-size:.94rem; font-weight:600; color:var(--btn-content); background:var(--btn-regular-bg);padding:.8rem 1.3rem; margin:0 0 1rem; border-radius:.75rem; }
+#main-grid {column-gap:clamp(1.2rem,2.8vw,3.2rem)}
+#content-column { min-width:0; }
+#right-sidebar .card-base { padding:1.25rem .9rem; }
+#right-sidebar #recent-updates li+li { border-top:1px solid var(--rule) }
+#right-sidebar #recent-updates p.text-xs {display:none}
+#content-panel .journal-profile {padding:1.4rem; color:var(--paper-ink)}
+.journal-profile .who,.journal-profile .contact {display:flex; align-items:center; gap:1rem}
+.journal-profile img {width:4.2rem; border-radius:50%;aspect-ratio:1}
+.journal-profile strong {display:block;font:bold 1.8rem Georgia,serif}
+.journal-profile small,.journal-profile p {color:var(--quiet)}
+.journal-profile p{margin:1rem 0;line-height:1.8;font-size:.92rem}
+.journal-profile .contact{border-top:1px solid var(--rule);padding-top:.9rem; flex-wrap:wrap; align-items:start; justify-content:space-between; color:var(--primary)}
+.journal-profile .contact :is(summary,a){display:flex;align-items:center;gap:.4rem;cursor:pointer; font-size:.88rem; list-style:none;}
+.journal-profile details[open] a {margin-top:.55rem; text-decoration:underline;overflow-wrap:anywhere;display:block;}
+.journal-profile summary::-webkit-details-marker{display:none}
+html[data-wallpaper-mode=banner] body.is-home #wallpaper-wrapper {height:clamp(23rem,31vw,32rem)!important;background:#101c24;}
+html[data-wallpaper-mode=banner] body.is-home #content-panel {top:calc(clamp(23rem,31vw,32rem) + 2.1rem)!important}
+html[data-wallpaper-mode=banner] body.is-home #wallpaper-wrapper .banner-home-text-overlay {padding:0 0 2.2rem!important;align-items:end!important;justify-content:center!important}
+#wallpaper-wrapper .banner-home-text-overlay > div { width:min(88%,88rem);text-align:left;margin:0!important }
+#wallpaper-wrapper .banner-home-text-overlay .banner-title { font-family:var(--book);font-size:clamp(2.15rem,3.65vw,4.1rem)!important; margin:0 0 .55rem;letter-spacing:.02em;text-shadow:0 2px 18px #07151840;}
+#wallpaper-wrapper .banner-home-text-overlay #banner-subtitle {font-size:1rem!important; letter-spacing:.05em}
+#wallpaper-wrapper .portraits { background:#132126; }
+body #navbar>div:first-of-type {background:color-mix(in srgb,var(--card-bg) 94%,transparent)!important;}
+#wallpaper-wrapper .banner-home-text-overlay > div > div {align-items:flex-start!important;}
+html body #wallpaper-wrapper .banner-home-text-overlay > div {text-align:left!important;}
+#wallpaper-wrapper .portraits:after {background:linear-gradient(0deg,#081517ef,transparent 60%),linear-gradient(90deg,#0627344d,transparent 72%)}
+#wallpaper-wrapper .portraits svg {filter:saturate(.54);mask-image:none;max-height:none;}
+body:not(.is-home) #wallpaper-wrapper .portraits {filter:brightness(.64);}
+@media(min-width:1024px){
+	html[data-wallpaper-mode=banner] body:not(.is-home) {--banner-height-non-home:18rem}
+	html[data-wallpaper-mode=banner] body:not(.is-home) #content-panel {top:16.5rem!important}
+	#wallpaper-wrapper .banner-page-title { font-family:var(--book); font-weight:700; font-size:2.3rem; }
+}
+jw-journal { display:block; color:var(--paper-ink) }
+jw-journal [hidden] {display:none!important}
+.section-head,.story-foot,.byline,.filters,.filters button { display:flex; align-items:center; }
+.section-head,.story-foot { justify-content:space-between; }
+.section-head h2 {font-size:2rem}
+.section-head h2::before {content:"INTERVIEWS";display:block;font:600 .69rem/1.5 Arial,sans-serif;color:var(--primary);letter-spacing:.21em;margin-bottom:.24rem;}
+.section-head a,.story-foot a {font-size:.88rem; color:var(--primary);font-weight:550}
+.filters{ gap:1.5rem;border-bottom:1px solid var(--rule);margin:.9rem 0 1.55rem;overflow:auto;scrollbar-width:none; }
+.filters button{white-space:nowrap;gap:.2rem;font-size:.93rem;color:var(--quiet);padding:.6rem 0 .9rem;border-bottom:2px solid transparent;cursor:pointer}
+.filters button:last-child{margin-left:auto}
+.filters button[aria-pressed=true]{color:var(--primary);border-bottom-color:currentColor;font-weight:650}
+.editions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem clamp(1.3rem,2.1vw,2.45rem)}
+.editions article {display:flex;flex-direction:column;min-width:0;border-bottom:1px solid var(--rule);padding-bottom:1.55rem}
+.cover {display:block;overflow:hidden;border-radius:.68rem;aspect-ratio:16/9;background:var(--btn-regular-bg)}
+.cover img { width:100%;height:100%;object-fit:cover;transition:transform .5s }
+.cover:hover img { transform:scale(1.035) }
+.byline {gap:.8rem;color:var(--quiet);font-size:.82rem;margin:.82rem 0 .38rem}
+.byline a {color:var(--primary);font-weight:600;}
+.byline button {margin-left:auto;cursor:pointer;font-size:1.26rem;width:2rem;height:2rem;display:grid;place-items:center}
+.byline button[aria-pressed=false] svg+svg,.byline button[aria-pressed=true] svg:first-child{display:none}
+.byline button[aria-pressed=true]{color:var(--primary)}
+.editions h3 { font-size:clamp(1.24rem,1.6vw,1.66rem);line-height:1.48; text-wrap:pretty; }
+.editions a:hover {color:var(--primary);}
+.editions p {margin:.72rem 0 1rem;color:var(--quiet);font-size:.95rem;line-height:1.8;}
+.story-foot {margin-top:auto; color:var(--quiet);font-size:.78rem;letter-spacing:.015em;}
+@media(min-width:1140px){
+	.editions article:first-child {grid-column:1/-1;display:grid;grid-template-columns:54% 1fr;grid-template-rows:auto auto 1fr auto;column-gap:1.7rem;align-items:start;}
+	.editions article:first-child .cover {grid-row:1/5;align-self:center;width:100%}
+	.editions article:first-child .byline { margin-top:0 }
+	.editions article:first-child h3 {font-size:clamp(1.65rem,2vw,2.25rem);}
+}
+@media(max-width:950px){
+	.editions{grid-template-columns:1fr}
+	.filters{gap:1rem}
+	#content-panel-inner #main-grid {padding-inline:1rem}
+}
+@media(max-width:700px) {
+	html[data-wallpaper-mode=banner] body.is-home #wallpaper-wrapper {height:24rem!important}
+	html[data-wallpaper-mode=banner] body.is-home #content-panel {top:25.55rem!important}
+	#wallpaper-wrapper .banner-home-text-overlay #banner-subtitle {font-size:.86rem!important}
+	#wallpaper-wrapper .portraits svg {mask-image:linear-gradient(black 65%,transparent);max-height:68vw;}
+	#wallpaper-wrapper .banner-home-text-overlay .banner-title {font-size:2rem!important;}
+	#navbar>div:first-of-type {padding-inline:.5rem!important;}
+	#navbar a[href="/"] {padding-inline:.45rem!important}
+	#content-panel .card-base.px-9,#content-panel .card-base.px-8 {padding-inline:1.1rem}
+	.editions h3 {font-size:1.4rem;}
+	.filters{flex-wrap:wrap;gap:0 1rem;}
+	.filters button{font-size:.86rem;padding:.48rem 0;}
+	.filters button:last-child{margin-left:0}
+	.section-head h2{font-size:1.65rem}
+}

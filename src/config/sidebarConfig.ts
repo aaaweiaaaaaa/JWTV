@@ -11,7 +11,7 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 	// left: 仅显示左侧边栏
 	// right: 仅显示右侧边栏
 	// both: 双侧边栏，1280px以上同时显示左右，769-1279px根据tabletSidebar配置显示其中一侧
-	position: "both",
+	position: "right",
 
 	// 平板端(769-1279px)显示哪侧侧边栏，仅position为both时生效
 	// left: 平板端显示左侧边栏
@@ -98,7 +98,10 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 
 	// 右侧边栏组件配置列表
 	rightComponents: [
-		{ type: "recentUpdates", enable: true, position: "top", showOnPostPage: true },
+		{ type: "profile", enable: true, position: "top", showOnPostPage: false },
+		{ type: "recentUpdates", enable: true, position: "top", showOnPostPage: false },
+		{ type: "music", enable: true, position: "top", showOnPostPage: false },
+		{ type: "tags", enable: true, position: "top", showOnPostPage: false },
 		{
 			// 组件类型：最新动态组件
 			type: "dynamic",

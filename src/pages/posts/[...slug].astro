@@ -220,6 +220,7 @@ const seriesData = await getSeriesPosts(entry);
   bannerPostMeta={bannerPostMeta}
 >
   <InterviewBreadcrumb program={entry.data.category} person={entry.data.series} />
+  {!entry.data.password && <a class="read-studio" data-no-swup href={`/digest/?post=${encodeURIComponent(entry.id)}`}>带着这篇访谈去提问 <span>↗</span></a>}
   <!-- KaTeX 按需加载 - 仅在文章页面 -->
   <KatexManager slot="head" />
 

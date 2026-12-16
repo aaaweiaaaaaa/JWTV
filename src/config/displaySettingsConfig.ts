@@ -29,7 +29,7 @@ export const displaySettingsConfig: DisplaySettingsConfig =
 		themeColorSwitchable: true,
 
 		// 文章列表布局切换开关
-		layoutSwitchable: true,
+		layoutSwitchable: false,
 
 		// 卡片边框和阴影开关
 		cardBorderSwitchable: true,

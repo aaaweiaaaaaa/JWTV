@@ -10,113 +10,79 @@ const notes = (await getSortedPosts())
 	.map(({ data, body = "", id }) => ({
 		link: getPostUrlBySlug(id),
 		videos: [...new Set([data.sourceLink, ...(body.match(/https:\/\/www\.bilibili\.com\/video\/BV[\da-zA-Z]+/g) || [])].filter(Boolean))],
-		title: data.title,
+		title: data.title, image: data.image, person:data.series, program:data.category,
 		summary: data.description,
 		text: (body.split("## 访谈内容整理")[1] ?? body).split("## 技术与商业知识")[0].slice(0, 50000),
 		terms: getKnowledgePoints(body).map(point => point.title),
 	}));
-const sample = notes.find(n => n.link.includes("xiaojun-yang-zhilin")) ?? notes[0];
 ---
-<MainGridLayout title="链接提炼" description="从访谈和文章中摘取要点，整理为可下载的阅读笔记。">
-	<jw-digest data-api={import.meta.env.PUBLIC_DIGEST_API === "enabled" ? "/api/digest" : undefined} data-notes={JSON.stringify(notes)} data-pagefind-ignore="">
-		<section class="card-base source">
-			<h2><Icon name="material-symbols:link" />内容来源</h2>
-			<form>
-				<label for="jw-url">博客或视频链接</label>
-				<input id="jw-url" type="url" maxlength="1600" placeholder="https://…" autocomplete="off" inputmode="url" />
-				{sample && <button type="button" class="sample" data-sample={sample.link}>试试{sample.title.split("｜")[0]}的访谈 <span>↗</span></button>}
-				<label for="jw-text">正文或字幕 <small>选填</small></label>
-				<textarea id="jw-text" maxlength="50000" rows="5" placeholder="外部链接可在下方打开 Perplexity，或粘贴正文、字幕在本地摘取要点。"></textarea>
-				<button class="primary" type="submit"><Icon name="material-symbols:format-list-bulleted" />提炼要点</button>
-				<p role="status"></p>
+<MainGridLayout title="链接提炼" description="把文章或视频带进访谈工作台，提出问题，保存为文档。">
+<jw-digest data-notes={JSON.stringify(notes)} data-pagefind-ignore="">
+	<nav class="mobile-tabs" aria-label="工作区">
+		<button data-tab="sources" aria-pressed="true">来源</button><button data-tab="chat">提问</button><button data-tab="studio">成果</button>
+	</nav>
+	<section class="sources pane">
+		<header><h2><Icon name="material-symbols:library-books-outline" />来源</h2><button data-reset>清空</button></header>
+		<div class="scroll">
+			<form data-add>
+				<label for="url-entry">添加视频或文章</label>
+				<div class="line"><input id="url-entry" placeholder="粘贴公开链接" inputmode="url" type="text" maxlength="1600" autocomplete="off"/><button aria-label="添加链接" class="solid"><Icon name="material-symbols:add" /></button></div>
 			</form>
-			<div class="external">
-				<button type="button" data-open>用 Perplexity 打开 <span>↗</span></button>
-				<p>仅将公开链接和提问发往新窗口。请勿提交私密链接。</p>
-				<details>
-					<summary>粘贴 Perplexity 回答</summary>
-					<textarea aria-label="Perplexity 回答" rows="5" maxlength="50000" placeholder="粘贴回答，保留原文和引用"></textarea>
-					<button type="button" data-import>导入回答</button>
-				</details>
+			<details data-supplement>
+				<summary><Icon name="material-symbols:attach-file" />补充正文或字幕</summary>
+				<textarea rows="5" placeholder="粘贴原文，或导入 TXT、SRT、VTT、Markdown" aria-label="补充文本" maxlength="50000"></textarea>
+				<input type="file" accept=".txt,.md,.vtt,.srt" aria-label="上传字幕或正文" />
+				<button data-attach class="neutral">加入来源</button>
+			</details>
+			<p class="hint" data-info role="status">支持 B 站、YouTube 和公开文章。受限视频请补充文字。</p>
+			<div class="list-heading">已选来源 <span data-total>0</span></div>
+			<div data-list></div>
+			<details open class="library">
+				<summary>从本站访谈添加 <span>{notes.length}</span></summary>
+				{notes.map((n,index)=><button data-note={index}><img src={n.image} loading="lazy" alt=""/><span><b>{n.person || n.title}</b><small>{n.program}</small></span><Icon name="material-symbols:add"/></button>)}
+			</details>
+		</div>
+	</section>
+	<section class="chat pane">
+		<header><h2><Icon name="material-symbols:forum-outline" />对话</h2><button data-clear>新对话</button></header>
+		<div class="scroll" data-thread>
+			<div class="lead">
+				<div class="portrait-strip"></div>
+				<div><small>JW　 /　访谈工作台</small><h2>想从这段对话里，<br/>了解什么？</h2></div>
 			</div>
-		</section>
-		<section class="card-base result" aria-label="提炼结果">
-			<div class="row"><h2><Icon name="material-symbols:article" />阅读笔记</h2><span data-kind>本地提炼</span></div>
-			<div data-output tabindex="-1">
-				<h3>从一段访谈开始</h3>
-				<p>输入本站文章或已收录的 B 站视频链接，即可阅读摘要和知识点。也可以直接粘贴文字。</p>
+			<p data-guide>在来源中添加链接或选择一篇访谈，写下你想了解的问题。你可以继续追问，也可以直接指定文档格式。</p>
+			<div class="prompts">
+				<button>总结三个关键观点，分别给出依据</button>
+				<button>整理一份 5 分钟演讲提纲</button>
+				<button>把涉及的方法写成行动清单，导出 PDF</button>
 			</div>
-		</section>
-		<section class="card-base downloads">
-			<h2><Icon name="material-symbols:download" />成果下载</h2>
-			<div class="preview">
-				<small>JW　/　阅读笔记</small>
-				<strong>等待生成</strong>
-				<span data-count>生成后即可保存</span>
+			<div data-messages aria-live="polite"></div>
+		</div>
+		<div class="composer">
+			<form data-ask>
+				<textarea maxlength="500" rows="2" aria-label="输入问题或创作要求" placeholder="提问或描述你的需求，例如「对比两位嘉宾的创业选择，做成 PDF」"></textarea>
+				<div><select aria-label="选择分析方式"><option value="cloud">智能分析</option><option value="local">本地摘录</option><option value="perplexity">Perplexity ↗</option></select><span data-num>0 个来源</span><button class="solid" aria-label="发送"><Icon name="material-symbols:arrow-upward" /></button></div>
+			</form>
+			<p class="hint" data-privacy>智能分析将选中的文字和问题提交到 Cloudflare AI。请勿上传隐私信息。</p>
+			<p role="status" data-progress></p>
+		</div>
+	</section>
+	<section class="studio pane">
+		<header><h2><Icon name="material-symbols:folder-open-rounded" />成果</h2><span>Studio</span></header>
+		<div class="scroll">
+			<div class="formats">
+			{[["pdf","PDF 文档","适合阅读与分享"],["docx","Word 文档","继续编辑内容"],["md","Markdown","用于博客和笔记"],["txt","纯文本","保存为 TXT"]].map(([id,name,detail])=>
+				<button data-format={id} aria-pressed={id==="pdf"?"true":"false"}><b>{id.toUpperCase()}</b><span>{name}<small>{detail}</small></span><Icon name="material-symbols:check" /></button>)}
 			</div>
-			<button data-action="md" disabled><Icon name="material-symbols:description" />Markdown <small>.md</small></button>
-			<button data-action="txt" disabled><Icon name="material-symbols:notes" />纯文本 <small>.txt</small></button>
-			<button data-action="copy" disabled><Icon name="material-symbols:content-copy" />复制全文</button>
-			<p data-save aria-live="polite"></p>
-			<p>本地摘录和导入的回答仅保留在当前页面，请在离开前保存。</p>
-		</section>
-	</jw-digest>
+			<button class="solid export" disabled data-download>下载 PDF <Icon name="material-symbols:download" /></button>
+			<div class="secondary"><button data-copy disabled>复制正文</button><button data-edit disabled>编辑成果</button></div>
+			<p class="hint" data-report role="status">生成回答后即可下载，文件会附上来源和你的问题。</p>
+			<details data-import><summary>导入 Perplexity 回答</summary><textarea rows="5" maxlength="25000" aria-label="粘贴回答" placeholder="将回答粘贴到这里"></textarea><button class="neutral">生成文档</button></details>
+			<div class="list-heading">本次成果 <span data-filecount>0</span></div>
+			<div data-files></div>
+			<p class="hint">成果仅在当前页面保留，离开前请下载。</p>
+		</div>
+	</section>
+	<dialog><form method="dialog"><h2>编辑成果</h2><textarea rows="14" aria-label="成果内容" maxlength="25000"></textarea><div><button value="cancel">取消</button><button value="ok" class="solid">保存修改</button></div></form></dialog>
+</jw-digest>
 </MainGridLayout>
-
-<style is:global>
-	body:has(jw-digest) #main-grid { display: block !important; }
-	body:has(jw-digest) #main-grid > :not(#content-column),
-	body:has(jw-digest) :is(#category-bar-wrapper,#mobile-bottom-sidebar,#wallpaper-wrapper) { display:none !important; }
-	body:has(jw-digest) #content-column { max-width:none !important; width:100% !important; }
-	body:has(jw-digest) #content-panel { top: 5.7rem !important; min-height:calc(100vh - 5.7rem); }
-	body:has(jw-digest) #top-row { height:4.5rem !important; }
-	jw-digest {
-		--ink: #192f3a; --soft: #536d79; --accent: #007a95; --pale: #eaf6f8; --edge:#d8e6ea;
-		display:grid; grid-template-columns: minmax(16rem, 1.12fr) minmax(0, 2.25fr) minmax(14rem,.98fr);
-		align-items:start; gap:1rem; color:var(--ink); line-height:1.75;
-	}
-	.dark jw-digest { --ink:#edf6fa; --soft:#acbfc6; --accent:#69d5ea; --pale:#21363c; --edge:#31454c; }
-	jw-digest > section { padding:clamp(1rem,1.5vw,1.65rem); min-width:0; color:var(--ink); }
-	jw-digest h2, jw-digest button, jw-digest .row { display:flex; align-items:center; gap:.55rem; }
-	jw-digest h2 { font-weight:750; font-size:1.18rem; }
-	jw-digest h2 svg { color:var(--accent); font-size:1.32rem; }
-	jw-digest label { display:block; margin:1.15rem 0 .38rem; font-size:.91rem; font-weight:600; }
-	jw-digest :is(input,textarea) {
-		display:block; width:100%; background:var(--page-bg); color:var(--ink); font:inherit;
-		font-size:1rem; line-height:1.6; border:1px solid var(--edge); border-radius:.72rem; padding:.76rem; resize:vertical;
-	}
-	jw-digest :is(textarea,input)::placeholder { color:var(--soft); }
-	jw-digest :is(textarea,input,summary,button,a):focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-	jw-digest button { cursor:pointer; font-weight:600; color:var(--accent); font-size:.92rem; min-height:2.7rem; }
-	jw-digest button:hover:enabled, jw-digest a:hover { text-decoration:underline; }
-	jw-digest button:disabled { opacity:.48; cursor:default; }
-	jw-digest .primary { background:#087d94; color:white; justify-content:center; width:100%; margin-top:1rem; border-radius:.72rem; min-height:3rem; font-size:1rem; }
-	jw-digest .primary:hover { background:#056980; }
-	jw-digest :is(.source,.downloads) p, jw-digest small, jw-digest [data-count] { color:var(--soft); font-size:.83rem; font-weight:400; }
-	jw-digest [role=status]:not(:empty), jw-digest [data-save]:not(:empty) { margin-top:.65rem; color:var(--accent); font-weight:600; }
-	jw-digest .external { border-top:1px solid var(--edge); margin-top:1.15rem; padding-top:.5rem; }
-	jw-digest summary { cursor:pointer; font-size:.9rem; margin:.7rem 0; }
-	jw-digest .row { justify-content:space-between; border-bottom:1px solid var(--edge); padding-bottom:1rem; }
-	jw-digest [data-kind] { color:var(--accent); background:var(--pale); padding:.13rem .65rem; border-radius:1rem; font-size:.8rem; }
-	jw-digest .result { padding:clamp(1.25rem,2.4vw,2.5rem); }
-	jw-digest [data-output] { overflow-wrap:anywhere; white-space:pre-wrap; outline:none; scroll-margin-top:6rem; }
-	jw-digest h3 { font-weight:800; font-size:clamp(1.4rem,2vw,2rem); line-height:1.4; margin:1.45rem 0 .85rem; }
-	jw-digest .result p { color:var(--soft); margin:.6rem 0; }
-	jw-digest h4 { font-size:1.1rem; font-weight:700; margin:1.6rem 0 .65rem; }
-	jw-digest ol { list-style:decimal-leading-zero; padding-left:1.9rem; }
-	jw-digest li { margin-bottom:.95rem; padding-left:.45rem; line-height:1.9; }
-	jw-digest li::marker { font:600 .86rem monospace; color:var(--accent); }
-	jw-digest .result a { display:inline-block; color:var(--accent); margin:.6rem 1rem 0 0; font-size:.92rem; }
-	jw-digest .preview { display:grid; gap:1rem; padding:1.15rem; margin:1.3rem 0; border-radius:.85rem; background:linear-gradient(145deg,var(--pale),var(--page-bg)); border:1px solid var(--edge); overflow-wrap:anywhere; }
-	jw-digest .preview strong { font-size:1.15rem; line-height:1.55; }
-	jw-digest .downloads button { width:100%; padding:.7rem .8rem; background:var(--pale); border-radius:.7rem; margin-bottom:.66rem; }
-	jw-digest button small { margin-left:auto; }
-	@media(max-width: 970px) {
-		jw-digest { grid-template-columns: minmax(15rem,1fr) minmax(0,1.8fr); }
-		jw-digest .result { grid-row:span 2; }
-	}
-	@media(max-width: 700px) {
-		jw-digest { grid-template-columns: minmax(0,1fr); }
-		jw-digest :is(textarea,input) { font-size:16px; }
-	}
-</style>

@@ -39,6 +39,7 @@ import { getOgLocale } from "@/utils/site-config-utils";
 import { getCanonicalUrl, url } from "@/utils/url-utils";
 
 import "@/styles/main.css";
+import "@/styles/journal.css";
 import "@/styles/immersive-reading.css";
 import "@/styles/variables.styl";
 import "@rehype-callouts-theme";
@@ -506,7 +507,8 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
 
     <!-- Font Setup (Astro Font API) -->
     <FontSetup />
-    <script type="module" is:inline src="/jw-digest.js" data-swup-ignore-script></script>
+    <link rel="stylesheet" href="/studio.css?v=3" />
+    <script type="module" is:inline src="/jw-digest.js?v=studio-3" data-swup-ignore-script></script>
   </head>
   <body
     class="min-h-screen"

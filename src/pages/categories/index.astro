@@ -7,7 +7,7 @@ const programs = await getProgramCards();
 <MainGridLayout title="采访节目" description="选择节目，再按被采访人物阅读访谈。">
   <div class="card-base px-8 py-6 mb-4">
     <h1 class="text-2xl font-bold text-(--primary)">采访节目</h1>
-    <p class="text-50 text-sm mt-2">选择节目 → 被采访人物 → 人物经历与采访概述 → 具体访谈与心得交流</p>
+    <p class="text-50 text-sm mt-2">从节目找到嘉宾，了解他们的经历，再读完整访谈。</p>
   </div>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
     {programs.map(program => <a href={program.url} class="card-base overflow-hidden group onload-animation">

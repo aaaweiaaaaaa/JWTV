@@ -8,7 +8,7 @@ const programs = await getProgramCards();
 <MainGridLayout title="访谈知识点" description="按访谈节目整理技术、商业和成长知识。">
   <header class="card-base px-8 py-6 mb-4">
     <h1 class="text-2xl font-bold text-(--primary)">访谈知识点</h1>
-    <p class="text-50 text-sm mt-2">按节目与人物回顾知识。内容摘自已提供的整理资料，原节目链接与事实仍待核对；后续可持续补充。</p>
+    <p class="text-50 text-sm mt-2">按节目和人物查找概念，展开条目可回到对应访谈。</p>
     <nav aria-label="节目知识点索引" class="flex flex-wrap gap-3 mt-5">
       {programs.map(program => <a class="btn-regular px-4 py-2 rounded-lg text-sm" href={`#knowledge-${program.slug}`}>{program.name}</a>)}
     </nav>
