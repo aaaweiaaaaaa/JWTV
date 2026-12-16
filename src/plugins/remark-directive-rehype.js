@@ -38,6 +38,16 @@ export function parseDirectiveNode() {
 				node.type === "leafDirective" ||
 				node.type === "textDirective"
 			) {
+				// Markdown directives also match the numeric suffix of a timecode.
+				if (node.type === "textDirective" && /^\d+$/.test(node.name) &&
+					!node.children?.length && !Object.keys(node.attributes || {}).length) {
+					node.type = "text";
+					node.value = ":" + node.name;
+					delete node.children;
+					delete node.name;
+					delete node.attributes;
+					return;
+				}
 				const name = node.name ? node.name.toLowerCase() : "";
 
 				// 检查是否是 Admonition 类型
