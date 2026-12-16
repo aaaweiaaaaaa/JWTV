@@ -15,7 +15,7 @@ if(!customElements.get("jw-editor"))customElements.define("jw-editor",class exte
  if(!r.ok)throw Error(d.error||"编辑服务暂不可用。");
  return d;
  }
- async function run(fn){
+ const run=async(fn)=>{
  if(busy)return;
  busy=true;this.querySelectorAll("button").forEach(b=>b.disabled=true);
  try{await fn()}catch(e){msg(e.message||"请求失败。");status.scrollIntoView({block:"nearest"})}
