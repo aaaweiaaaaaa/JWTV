@@ -1,15 +1,48 @@
 ---
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { interviewPrograms } from "@/config/jwPrograms";
 ---
-<MainGridLayout title="管理员登录" description="JW 博客的内容编辑入口">
-  <section class="card-base p-6 md:p-10 w-full">
-    <h1 class="text-2xl font-bold mb-4">管理员登录</h1>
-    <p class="text-75 mb-5">管理访谈文章、采访节目、人物资料、封面图片和音乐。</p>
-    <div class="rounded-xl bg-black/5 dark:bg-white/5 p-5 mb-5">
-      <h2 class="font-bold mb-2">通过 Pages CMS 编辑</h2>
-      <p class="text-75">使用 GitHub 登录 Pages CMS，选择 aaaweiaaaaaa / JWTV 仓库和 main 分支，即可编辑文章、人物资料及图片。保存为草稿后可继续修改，取消草稿状态后可发布。</p>
-    </div>
-    <a href="https://app.pagescms.org/" target="_blank" rel="noopener noreferrer" data-no-swup class="inline-flex btn-regular rounded-xl px-5 py-3">前往 Pages CMS 登录</a>
-    <p class="text-sm text-50 mt-4">Pages CMS 使用 GitHub 授权登录。仅获得仓库权限的管理员可以保存。本站不提供独立邮箱密码登录；留言管理员与博客内容编辑是不同的功能。</p>
-  </section>
+<MainGridLayout title="网站管理" description="JW 访谈编辑室">
+<jw-editor class="card-base block p-6 md:p-10">
+ <h1 class="text-2xl font-bold">网站管理</h1>
+ <p role="status" aria-live="polite">正在检查编辑服务…</p>
+ <form id="login-jw" hidden method="post">
+  <label>管理员邮箱<input type="email" autocomplete="username" required /></label>
+  <label>密码<input type="password" autocomplete="current-password" required /></label>
+  <button>登录</button>
+ </form>
+ <section hidden>
+  <div class="actions"><select aria-label="选择内容" id="files-jw"></select><button id="open-jw">打开</button><button id="new-jw">新增访谈</button><button id="logout-jw">退出</button></div>
+  <form hidden id="edit-jw">
+   <label>文件名<input id="slug-jw" pattern="[a-z0-9\-]+" required placeholder="例如 lex-fridman-jensen-huang" /></label>
+   <fieldset>
+    <label>标题<input id="title-jw" required /></label>
+    <label>节目<select id="program-jw">{interviewPrograms.map(p=><option>{p.name}</option>)}</select></label>
+    <label>嘉宾<input id="guest-jw" required /></label>
+    <label>简介<input id="desc-jw" /></label>
+    <label>封面地址<input id="image-jw" placeholder="/assets/uploads/cover.jpg" /></label>
+    <label>原视频链接<input id="link-jw" type="url"/></label>
+   </fieldset>
+   <label>Markdown 内容<textarea spellcheck="false" rows="21" required></textarea></label>
+   <p>保存会提交到公开仓库并触发构建。请勿填写私密信息。人物资料请保留顶部字段，新增人物可在 Pages CMS 建档。</p>
+   <button>保存并发布</button>
+  </form>
+ </section>
+ <a class="inline-block mt-6 underline" data-no-swup href="https://app.pagescms.org/aaaweiaaaaaa/JWTV/main" target="_blank" rel="noopener noreferrer">打开 Pages CMS · GitHub 登录 ↗</a>
+</jw-editor>
 </MainGridLayout>
+<style>
+ jw-editor{color:var(--paper-ink)}
+ p{font-size:.92rem;color:var(--quiet);margin:1rem 0;line-height:1.7}
+ [hidden]{display:none!important}
+ label{display:block;margin:.85rem 0;font-size:.93rem}
+ input,select,textarea{display:block;width:100%;padding:.7rem;margin-top:.28rem;background:var(--page-bg);border:1px solid var(--rule);border-radius:.5rem;color:var(--paper-ink)}
+ textarea{font:1rem/1.8 monospace;resize:vertical}
+ button{background:var(--btn-regular-bg);color:var(--btn-content);border-radius:.55rem;padding:.6rem 1rem;cursor:pointer}
+ button:disabled{opacity:.5}
+ .actions{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+ .actions select{flex:1 1 18rem;min-width:0}
+ #login-jw{max-width:26rem}
+ fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:0 1rem}
+</style>
+<script is:inline type="module" src="/jw-editor.js"></script>

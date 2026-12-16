@@ -1,3 +1,4 @@
+import { editor } from "./jw-editor.js";
 import { DurableObject } from "cloudflare:workers";
 
 const reply = (data, status = 200) => Response.json(data, {
@@ -174,6 +175,7 @@ export default {
 	async fetch(req,env) {
 		const url = new URL(req.url);
 		const kind = url.pathname;
+		if(kind==="/api/editor") return editor(req,env);
 		if (!["/api/digest","/api/source"].includes(kind)) return env.ASSETS.fetch(req);
 		if (req.method !== "POST" || req.headers.get("origin") !== url.origin || url.hostname !== "weige.cloud" ||
 			!req.headers.get("content-type")?.startsWith("application/json")) return reply({error:"请在网站内发起请求。"},403);
