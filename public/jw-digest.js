@@ -143,7 +143,7 @@ function setup(root) {
 		if(!sources.includes(s))return;
 		if(!data?.title) data={title:new URL(link).hostname,kind:"仅链接",partial:true,text:""};
 		Object.assign(s,data,{loading:false});
-		info.textContent=s.partial?"当前"+s.kind+"。可补充文稿或使用 Perplexity。":"已读入 "+s.text.length.toLocaleString()+" 个字符。";
+		info.textContent=s.partial?"当前"+s.kind+(s.text?"，可据此拟提纲。分析视频内容请补充字幕。":"，请补充文稿或使用 Perplexity。"):"已读入 "+s.text.length.toLocaleString()+" 个字符。";
 		list();
 	};
 	const fileInput=$("[type=file]");
@@ -249,9 +249,10 @@ function setup(root) {
 			tab("studio");$("[data-import]").open=true;imported.focus();return;
 		}
 		if(refs.some(s=>s.loading)){status.textContent="请等待链接读取完成。";return;}
-		if(!refs.some(s=>s.text.trim()&&!s.partial)){
+		const metadataOnly=refs.every(s=>s.partial);
+		if(!refs.some(s=>s.text.trim()&&(!s.partial||mode.value==="cloud"))){
 			status.textContent="当前仅有链接或简介，请先补充正文、字幕，或切换到 Perplexity 网页。";
-			info.textContent=status.textContent;$("[data-supplement]").open=true;return;
+			info.textContent=status.textContent;tab("sources");$("[data-supplement]").open=true;extra.focus();return;
 		}
 		if(mode.value==="local"){
 			const text=refs.filter(s=>!s.partial).map(s=>s.title+"\n"+extract(s.text).map((p,i)=>(i+1)+". "+p).join("\n")).join("\n\n");
@@ -259,7 +260,7 @@ function setup(root) {
 		}
 		const thisTurn=++generation;
 		pending=submit.disabled=true;
-		status.textContent="正在分析，请稍候…";
+		status.textContent=metadataOnly?"仅依据标题、作者或简介整理，未获取字幕。":"正在分析，请稍候…";
 		let clipped=refs.some(s=>s.clipped);
 		const key=refs.map(s=>s.id).join(",");
 		const context=previous?.key===key ? limit("上轮对话："+previous.question+"\n"+previous.answer,1550) : "";
@@ -281,7 +282,7 @@ function setup(root) {
 			if(generation!==thisTurn)return;
 			if(!data.answer)throw Error("没有读到回答，请重试。");
 			previous={key,question:q,answer:data.answer};
-			present(q,data.answer,"Cloudflare AI"+(clipped?" · 基于节选":"")+" · 请核对原文",refs);
+			present(q,data.answer,"Cloudflare AI"+(metadataOnly?" · 仅依据视频信息，未读取字幕":"")+(clipped?" · 基于节选":"")+" · 请核对原文",refs);
 			if(input.value.trim()===q)input.value="";
 		}catch(err){
 			if(generation===thisTurn)status.textContent=/[\u4e00-\u9fff]/.test(err.message)?err.message:"请求失败，可改用本地摘录或 Perplexity。";

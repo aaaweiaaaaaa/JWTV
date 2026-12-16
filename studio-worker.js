@@ -47,6 +47,18 @@ async function read(url) {
 	return JSON.parse(await readLimit(r, 1500000));
 }
 
+async function captions(res, title) {
+	if (!res.ok) throw Error("subtitle");
+	const raw = await readLimit(res, 450000);
+	if (!/^\s*WEBVTT|^\s*(?:\d+\s+)?\d\d:\d\d:[\d.,]+ -->/m.test(raw) || /<html/i.test(raw)) throw Error("subtitle");
+	const lines = raw.replace(/\r/g,"").split(/\n\s*\n/).flatMap(block=>{
+		const rows=block.split("\n"), i=rows.findIndex(line=>line.includes("-->"));
+		return i<0 ? [] : rows.slice(i+1);
+	}).map(s=>plain(s.replace(/<[^>]{1,150}>/g,""))).filter((s,i,a)=>s && a[i-1]!==s).join("\n");
+	if (lines.length<20) throw Error("empty");
+	return {title,text:lines.slice(0,50000),kind:"公开字幕",clipped:lines.length>50000};
+}
+
 async function source(address) {
 	let u = safePage(address);
 	if (u.hostname === "b23.tv") {
@@ -90,28 +102,50 @@ async function source(address) {
 	}
 	if (/(^|\.)(youtube\.com|youtu\.be)$/.test(u.hostname)) {
 		const data = await read("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent(u.href));
+		const id = u.hostname === "youtu.be" ? u.pathname.slice(1) : u.searchParams.get("v") || u.pathname.split("/")[2];
+		if (/^[\w-]{11}$/.test(id||"")) {
+			for (const lang of ["zh-Hans","zh","en"]) {
+				try {
+					const track = await fetch("https://www.youtube.com/api/timedtext?fmt=vtt&v="+id+"&lang="+lang,{redirect:"manual",signal:AbortSignal.timeout(2600)});
+					return await captions(track,plain(data.title).slice(0,155));
+				} catch {}
+			}
+		}
 		return {title:plain(data.title).slice(0,155), text:plain(data.author_name), kind:"仅标题与作者", partial:true};
 	}
 	// Isolated anonymous request, no cookies, no redirects, no raw HTML in output.
 	const res = await fetch(u.href, {headers:{Accept:"text/html, text/plain"},redirect:"manual",signal:AbortSignal.timeout(9000)});
 	if (!res.ok) throw Error("unavailable");
 	const mime = res.headers.get("content-type") || "";
+	if (/^(text\/vtt|application\/x-subrip)/i.test(mime) || /\.(vtt|srt)$/i.test(u.pathname)) return captions(res,u.hostname);
 	if (mime.startsWith("text/plain")) {
 		const text = await readLimit(res, 250000);
 		return {title:u.hostname, text:text.slice(0,50000), kind:"公开文本", clipped:text.length>50000};
 	}
 	if (!mime.startsWith("text/html")) throw Error("type");
 	const html = await readLimit(res, 1600000);
+	const tracks=[];
 	let title="", article="", paragraphs="", skip=0;
 	const rewriter = new HTMLRewriter()
 		.on("script,style,nav,aside,footer,noscript,form,header,template", {element(el) {
 			if (!el.canHaveContent) return;
 			skip++; el.onEndTag(()=>{skip--;});
 		}})
+		 .on("video track[src],audio track[src]",{element(el){
+			if (tracks.length<60 && /^(captions|subtitles)$/i.test(el.getAttribute("kind")||"subtitles"))
+				tracks.push({src:el.getAttribute("src"),lang:el.getAttribute("srclang")||""});
+		}})
 		.on("title", {text(t){title += t.text;}})
 		.on("article p,main p,article h2,main h2", {text(t){if (!skip) article+=t.text+(t.lastInTextNode?"\n":"");}})
 		.on("p", {text(t){if (!skip) paragraphs+=t.text+(t.lastInTextNode?"\n":"");}});
 	await rewriter.transform(new Response(html)).text();
+	if(tracks.length) {
+		const track = tracks.find(t=>/^zh/i.test(t.lang)) || tracks.find(t=>/^en/i.test(t.lang)) || tracks[0];
+		try {
+			const dst = safePage(new URL(track.src,u).href);
+			if (dst.origin===u.origin) return await captions(await fetch(dst.href,{redirect:"manual",signal:AbortSignal.timeout(5500)}),plain(title).slice(0,155)||u.hostname);
+		} catch {}
+	}
 	const text = (article.length>180?article:paragraphs).trim();
 	if (text.length<65) throw Error("empty");
 	return {title:plain(title).slice(0,155) || u.hostname, text:text.slice(0,50000), kind:"网页文字",clipped:text.length>50000};
