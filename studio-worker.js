@@ -57,7 +57,22 @@ async function source(address) {
 	if (/(^|\.)bilibili\.com$/.test(u.hostname)) {
 		const id = u.pathname.match(/\/video\/(BV[a-zA-Z0-9]+)/)?.[1];
 		if (!id) throw Error("link");
-		const {data} = await read("https://api.bilibili.com/x/web-interface/view?bvid="+id);
+		let data;
+		try {
+			const res = await fetch("https://api.bilibili.com/x/web-interface/view?bvid="+id,{headers:{"Referer":"https://www.bilibili.com/"},redirect:"manual",signal:AbortSignal.timeout(6000)});
+			data = JSON.parse(await readLimit(res,1500000)).data;
+		} catch {}
+		if (data?.bvid !== id) {
+			const pageURL = "https://www.bilibili.com/video/"+id+"/";
+			const html = await fetch(pageURL,{redirect:"manual",signal:AbortSignal.timeout(7500)});
+			if (!html.ok) throw Error("unavailable");
+			let title="", text="";
+			await new HTMLRewriter().on("meta[property='og:title']", {element(el){ title = el.getAttribute("content"); }})
+				.on("meta[name='description']", {element(el){ text = el.getAttribute("content"); }})
+				.transform(new Response(await readLimit(html,1900000))).text();
+			if (!title || /安全|验证|出错/.test(title)) throw Error("private");
+			return {title:plain(title).slice(0,155),text:plain(text).split(", 视频播放量")[0].slice(0,1500),kind:"仅视频简介",partial:true};
+		}
 		if (data?.bvid !== id) throw Error("unavailable");
 		const page = data.pages?.[Number(u.searchParams.get("p") || 1)-1];
 		if (!page) throw Error("part");
@@ -98,7 +113,7 @@ async function source(address) {
 		.on("p", {text(t){if (!skip) paragraphs+=t.text+(t.lastInTextNode?"\n":"");}});
 	await rewriter.transform(new Response(html)).text();
 	const text = (article.length>180?article:paragraphs).trim();
-	if (text.length<120) throw Error("empty");
+	if (text.length<65) throw Error("empty");
 	return {title:plain(title).slice(0,155) || u.hostname, text:text.slice(0,50000), kind:"网页文字",clipped:text.length>50000};
 }
 
